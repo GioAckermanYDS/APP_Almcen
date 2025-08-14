@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="appliquidez.Page_View._1_Page_Apertura.Main_Page_Apertura"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:appliquidez.Page_View._1_Page_Apertura"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:model="using:appliquidez.Data_Viewe.Model_View"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <ItemsPanelTemplate x:Key="HorizontalListViewPanel">
+            <ItemsWrapGrid Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+    </Page.Resources>
+
+
+    <StackPanel>
+
+        <ContentDialog
+            x:Name="CompraDialog"
+            Title="Agregar Compra"
+            DefaultButton="Primary"
+            PrimaryButtonText="Guardar"
+            SecondaryButtonText="Cancelar">
+
+            <Grid ColumnSpacing="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="155" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!--  Columna izquierda  -->
+                <StackPanel Grid.Column="0">
+                    <ComboBox
+                        x:Name="ProveedorComboBox"
+                        Width="150"
+                        HorizontalAlignment="Left"
+                        DisplayMemberPath="Nombre_Proveedor"
+                        Header="Proveedor"
+                        PlaceholderText="Seleccione" />
+
+
+                    <ComboBox
+                        x:Name="ProductoComboBox"
+                        Width="150"
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        Header="Producto"
+                        PlaceholderText="Seleccione" />
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox
+                            x:Name="UnidadComboBox"
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Left"
+                            ItemsSource="{x:Bind Unidades}" />
+                        <TextBlock
+                            Margin="10,6,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Text="Unidad" />
+                    </StackPanel>
+
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        Text="Precio unitario" />
+                    <TextBox
+                        x:Name="PrecioBox"
+                        Width="150"
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        PlaceholderText="Ingrese el precio" />
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        Text="Cantidad" />
+                    <TextBox
+                        x:Name="CantidadBox"
+                        Width="150"
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        PlaceholderText="Ingrese cantidad" />
+                </StackPanel>
+
+                <!--  Columna derecha  -->
+                <StackPanel Grid.Column="1">
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Margin="0,0,67,0" Text="Nombre" />
+                        <TextBlock Margin="0,0,19,0" Text="MD" />
+                        <TextBlock Margin="0,0,10,0" Text="Cant" />
+                        <TextBlock Margin="0,0,22,0" Text="Precio" />
+                        <TextBlock Margin="0,0,10,0" Text="Total" />
+                    </StackPanel>
+
+                    <ListView
+                        x:Name="ListaProductos"
+                        Width="370"
+                        MaxHeight="245"
+                        Margin="-14,0,0,0"
+                        DoubleTapped="ListaProductos_DoubleTapped">
+
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="model:CompraDetalle">
+                                <StackPanel Orientation="Horizontal" Spacing="20">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="110"
+                                            Margin="0,0,10,0"
+                                            Text="{x:Bind NombreProducto}"
+                                            TextWrapping="Wrap" />
+                                        <TextBlock
+                                            Width="16"
+                                            Margin="0,0,25,0"
+                                            Text="{x:Bind Cantidad_Medida}" />
+                                        <TextBlock
+                                            Width="25"
+                                            Margin="0,0,15,0"
+                                            Text="{x:Bind Cantidad}" />
+                                        <TextBlock
+                                            Width="60"
+                                            Margin="0,0,0,0"
+                                            Text="{x:Bind PrecioUnitario}" />
+                                        <TextBlock Margin="0,0,10,0" Text="{x:Bind TotalProducto}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+
+
+                    <StackPanel
+                        Margin="0,0,0,0"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBox
+                            x:Name="TotalBox"
+                            Width="110"
+                            Margin="20,10,0,0"
+                            IsReadOnly="True"
+                            PlaceholderText="Total" />
+                        <Button
+                            x:Name="BtnAgregarProducto"
+                            Margin="10,10,0,0"
+                            Content="Agregar Producto" />
+                    </StackPanel>
+
+                </StackPanel>
+            </Grid>
+        </ContentDialog>
+
+
+        <ContentDialog
+            x:Name="CompraDialogEdit"
+            Title="Editar Compra"
+            DefaultButton="Primary"
+            PrimaryButtonText="Guardar"
+            SecondaryButtonText="Cancelar">
+
+            <Grid ColumnSpacing="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="155" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!--  Columna izquierda  -->
+                <StackPanel Grid.Column="0">
+                    <TextBlock
+                        x:Name="ProveedorTextBlockEdit"
+                        Width="150"
+                        HorizontalAlignment="Left"
+                        TextWrapping="Wrap" />
+                    <ComboBox
+                        x:Name="ProductoComboBoxEdit"
+                        Width="150"
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        Header="Producto"
+                        PlaceholderText="Seleccione" />
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox
+                            x:Name="UnidadComboBoxEdit"
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Left"
+                            ItemsSource="{x:Bind Unidades}" />
+                        <TextBlock
+                            Margin="10,6,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Text="Unidad" />
+                    </StackPanel>
+
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        Text="Precio unitario" />
+                    <TextBox
+                        x:Name="PrecioBoxEdit"
+                        Width="150"
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        PlaceholderText="Ingrese el precio" />
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        Text="Cantidad" />
+                    <TextBox
+                        x:Name="CantidadBoxEdit"
+                        Width="150"
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        PlaceholderText="Ingrese cantidad" />
+                </StackPanel>
+
+                <!--  Columna derecha  -->
+                <StackPanel Grid.Column="1">
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Margin="0,0,67,0" Text="Nombre" />
+                        <TextBlock Margin="0,0,19,0" Text="MD" />
+                        <TextBlock Margin="0,0,10,0" Text="Cant" />
+                        <TextBlock Margin="0,0,22,0" Text="Precio" />
+                        <TextBlock Margin="0,0,10,0" Text="Total" />
+                    </StackPanel>
+
+                    <ListView
+                        x:Name="ListaProductosEdit"
+                        Width="370"
+                        MaxHeight="245"
+                        Margin="-14,0,0,0"
+                        DoubleTapped="ListaProductos_DoubleTapped">
+
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="model:CompraDetalle">
+                                <StackPanel Orientation="Horizontal" Spacing="20">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="110"
+                                            Margin="0,0,10,0"
+                                            Text="{x:Bind NombreProducto}"
+                                            TextWrapping="Wrap" />
+                                        <TextBlock
+                                            Width="16"
+                                            Margin="0,0,25,0"
+                                            Text="{x:Bind Cantidad_Medida}" />
+                                        <TextBlock
+                                            Width="25"
+                                            Margin="0,0,15,0"
+                                            Text="{x:Bind Cantidad}" />
+                                        <TextBlock
+                                            Width="60"
+                                            Margin="0,0,0,0"
+                                            Text="{x:Bind PrecioUnitario}" />
+                                        <TextBlock Margin="0,0,10,0" Text="{x:Bind TotalProducto}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+
+
+                    <StackPanel
+                        Margin="0,0,0,0"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBox
+                            x:Name="TotalBoxEdit"
+                            Width="110"
+                            Margin="20,10,0,0"
+                            IsReadOnly="True"
+                            PlaceholderText="Total" />
+                        <Button
+                            x:Name="BtnAgregarProductoEdit"
+                            Margin="10,10,0,0"
+                            Content="Agregar Producto" />
+                    </StackPanel>
+
+                </StackPanel>
+            </Grid>
+        </ContentDialog>
+
+        <ContentDialog
+            x:Name="CompraDialogEdit_list"
+            Title="Editar Compra"
+            DefaultButton="Primary"
+            PrimaryButtonText="Guardar"
+            SecondaryButtonText="Cancelar">
+
+            <Grid ColumnSpacing="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="155" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!--  Columna izquierda  -->
+                <StackPanel Grid.Column="0">
+
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        Text="Precio unitario" />
+                    <TextBox
+                        x:Name="PrecioBoxEdit_list"
+                        Width="150"
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        PlaceholderText="Ingrese el precio" />
+
+
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        Text="Cantidad" />
+                    <TextBox
+                        x:Name="CantidadBoxEdit_list"
+                        Width="150"
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        PlaceholderText="Ingrese cantidad" />
+
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        Text="Cantidad" />
+                    <TextBlock
+                        x:Name="Total_list"
+                        Width="150"
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left" />
+                </StackPanel>
+
+
+
+            </Grid>
+        </ContentDialog>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="*" />
+
+
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="auto" />
+
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Column="0" Padding="10">
+
+
+                <Button
+                    Margin="0,10,0,30"
+                    HorizontalAlignment="Stretch"
+                    Click="Btn_Apertura_venta"
+                    Content="Agregar Compra" />
+
+
+                <TextBlock
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Stretch"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Text="Filtro de busqueda" />
+
+                <TextBox
+                    x:Name="FiltroTextoBox"
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Stretch"
+                    PlaceholderText="Buscar proveedor, fecha o cantidad..."
+                    TextChanged="FiltroTextoBox_TextChanged" />
+
+
+
+                <TextBlock
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Stretch"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Text="Resumen del día" />
+
+                <TextBlock
+                    x:Name="txtTotalPrecios"
+                    HorizontalAlignment="Stretch"
+                    Text="Total:" />
+
+
+                <TextBlock
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Stretch"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Text="proveedores cargados " />
+                <TextBlock
+                    x:Name="Total_Provedores"
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Stretch"
+                    Text="8" />
+
+
+                <TextBlock
+                    Margin="0,0,10,0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    Text="Filtro por semana " />
+
+                <CalendarDatePicker
+                    x:Name="FechaSemana"
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    DateChanged="FechaSemana_Resumen_DateChanged"
+                    PlaceholderText=" Fecha " />
+
+
+
+
+                <TextBlock
+                    Margin="20,0,10,0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    Text="Filtro por dia " />
+                <CalendarDatePicker
+                    x:Name="FechaPicker"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    DateChanged="FechaPicker_Resumen_DateChanged"
+                    PlaceholderText=" Fecha " />
+
+                <StackPanel>
+
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Text="Filtro por dia " />
+
+
+                    <StackPanel
+                        Margin="0,5,0,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <CalendarDatePicker
+                            x:Name="FechaDesde"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            PlaceholderText=" Fecha " />
+
+                        <TextBlock
+                            Margin="10,0,10,0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Text="A" />
+
+                        <CalendarDatePicker
+                            x:Name="FechaHasta"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            PlaceholderText=" Fecha " />
+
+                    </StackPanel>
+
+
+
+                </StackPanel>
+
+
+
+
+
+
+            </StackPanel>
+
+
+            <StackPanel
+                Grid.Column="1"
+                Padding="0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center">
+                <TextBlock
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Text="Resumen Compra" />
+                <!--  ✅ Encabezado visual  -->
+                <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="92" />
+                        <!--  Proveedor  -->
+                        <ColumnDefinition Width="100" />
+                        <!--  Fecha  -->
+                        <ColumnDefinition Width="70" />
+
+                        <ColumnDefinition Width="50" />
+                        <!--  Cantidad  -->
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock
+                        Grid.Column="0"
+                        FontWeight="Bold"
+                        Text="Proveedor" />
+                    <TextBlock
+                        Grid.Column="1"
+                        FontWeight="Bold"
+                        Text="Fecha" />
+                    <TextBlock
+                        Grid.Column="2"
+                        FontWeight="Bold"
+                        Text="Cant" />
+
+                    <TextBlock
+                        Grid.Column="3"
+                        Margin="-16,0,0,0"
+                        FontWeight="Bold"
+                        Text="total" />
+                </Grid>
+
+                <!--  ✅ ListView de resumen  -->
+                <ListView
+                    x:Name="lvComprasResumen"
+                    Height="500"
+                    DoubleTapped="lvComprasResumen_DoubleTapped"
+                    RightTapped="lvComprasResumen_RightTapped">
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="model:CompraCompleta">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="25" />
+                                    <ColumnDefinition Width="50" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock
+                                    Grid.Column="0"
+                                    Width="70"
+                                    Margin="-20,0,0,0"
+                                    Text="{x:Bind Encabezado.Nombre_Proveedor}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Width="80"
+                                    Text="{x:Bind Encabezado.Fecha, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    Width="21"
+                                    Text="{x:Bind Detalles.Count}" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    Width="100"
+                                    Margin="0,0,-100,0"
+                                    Text="{x:Bind TotalCompra}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+            </StackPanel>
+
+
+
+
+            <StackPanel
+                Grid.Column="2"
+                Margin="0,0,0,0"
+                Padding="0"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Center">
+                <TextBlock
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Text="Resumen Productos" />
+                <!--  ✅ Encabezado visual alineado  -->
+                <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <!--  Producto  -->
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <!--  Cantidad  -->
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <!--  Precio  -->
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock
+                        Grid.Column="0"
+                        FontWeight="Bold"
+                        Text="Producto" />
+
+                    <TextBlock
+                        Grid.Column="1"
+                        FontWeight="Bold"
+                        Text="Cant MD" />
+
+                    <TextBlock
+                        Grid.Column="2"
+                        Margin="20,0,0,0"
+                        FontWeight="Bold"
+                        Text="Cant" />
+                    <TextBlock
+                        Grid.Column="3"
+                        Margin="0,0,0,0"
+                        FontWeight="Bold"
+                        Text="Precio" />
+
+                    <TextBlock
+                        Grid.Column="4"
+                        Margin="0,0,0,0"
+                        FontWeight="Bold"
+                        Text="total" />
+                </Grid>
+
+                <!--  ✅ ListView de detalles  -->
+                <ListView
+                    x:Name="lvDetallesCompra"
+                    Height="500"
+                    RightTapped="lvDetallesCompra_RightTapped">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="model:CompraDetalle">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock
+                                    Grid.Column="0"
+                                    Width="80"
+                                    Margin="0,0,0,0"
+                                    Text="{x:Bind NombreProducto}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Margin="15,0,0,0"
+                                    Text="{x:Bind Cantidad_Medida}" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    Margin="25,0,0,0"
+                                    Text="{x:Bind Cantidad}" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    Margin="10,0,0,0"
+                                    Text="{x:Bind PrecioUnitario}" />
+                                <TextBlock
+                                    Grid.Column="4"
+                                    Margin="10,0,0,0"
+                                    Text="{x:Bind TotalProducto}" />
+
+
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+            </StackPanel>
+
+
+
+
+
+
+
+
+
+
+        </Grid>
+    </StackPanel>
+</Page>

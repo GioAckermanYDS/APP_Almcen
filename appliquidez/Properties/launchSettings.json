@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "appliquidez (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "appliquidez (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
